@@ -1,0 +1,6 @@
+com\simple\user_application\model\Task.class
+com\simple\user_application\service\TaskService.class
+com\simple\user_application\repository\TaskRepository.class
+com\simple\user_application\controller\WebController.class
+com\simple\user_application\controller\TaskController.class
+com\simple\user_application\UserApplication.class

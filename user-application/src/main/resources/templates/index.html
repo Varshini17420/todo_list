@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>To-Do List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>📝 Task Management System</h1>
+    <div class="action-links">
+        <a href="/add" class="btn">➕ Add New Task</a>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Tag</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="task : ${tasks}">
+                <td th:text="${task.title}"></td>
+                <td th:text="${task.tag}"></td>
+                <td>
+                    <span th:class="${'badge badge-' + #strings.toLowerCase(task.priority)}" 
+                          th:text="${task.priority}"></span>
+                </td>
+                <td>
+                    <span th:class="${'badge badge-' + #strings.toLowerCase(task.status)}" 
+                          th:text="${task.status}"></span>
+                </td>
+                <td>
+                    <a th:href="@{'/edit/' + ${task.id}}">Edit</a> |
+                    <a th:href="@{'/delete/' + ${task.id}}" class="btn-danger" 
+                       onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(tasks)}">
+                <td colspan="5" class="empty-state">
+                    <h3>No tasks yet!</h3>
+                    <p>Start by adding your first task.</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+
+</html>
